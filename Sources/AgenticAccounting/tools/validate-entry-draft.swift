@@ -106,10 +106,10 @@ public extension Accounting.Tools {
 
             let entries: [Entry]
             do {
-                entries = try compiler.parseEntries(tokens: lexed.tokens)
+                entries = try compiler.parseEntries(input.source)
             } catch {
                 return .init(valid: false, parsedEntryCount: 0,
-                             issues: [.init(code: "parsing", message: String(describing: error))])
+                             issues: [.init(code: "parsing", message: error.explanation)])
             }
             guard !entries.isEmpty else {
                 return .init(valid: false, parsedEntryCount: 0,
