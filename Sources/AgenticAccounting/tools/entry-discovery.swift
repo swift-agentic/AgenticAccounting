@@ -395,7 +395,7 @@ public extension Accounting.Tools {
                                 location: entry.location?.description,
                                 value: try JSONCoding.default.value(entry),
                                 postingAmounts: entry.lines.map {
-                                    NSDecimalNumber(decimal: $0.amount).stringValue
+                                    NSDecimalNumber(decimal: $0.amount.value).stringValue
                                 }
                             )
                         )

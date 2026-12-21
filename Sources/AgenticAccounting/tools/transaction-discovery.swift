@@ -164,9 +164,7 @@ public extension Accounting.Tools {
                 context,
                 toolName: Self.identifier.rawValue
             )
-            let records = loaded.records.filter { $0.id != nil }.sorted {
-                ($0.id ?? Int.max) < ($1.id ?? Int.max)
-            }
+            let records = loaded.records.sorted { $0.id < $1.id }
             var predicates: [StructuredPredicate] = []
 
             if let ids = try AccountingDiscoverySupport.rangePredicate(input.ids) {
@@ -212,14 +210,12 @@ public extension Accounting.Tools {
 
             let fields: [[String: [StructuredValue]]] = records.map { transaction in
                 var fields: [String: [StructuredValue]] = [
-                    "amount": [.decimal(transaction.amount.gross)],
+                    "id": [.integer(Int64(transaction.id))],
+                    "amount": [.decimal(transaction.amount.gross.value)],
                     "currency": [.text(transaction.amount.currency)],
                     "source": [.text(transaction.source.rawValue)],
                     "status": [.text(transaction.status.rawValue)]
                 ]
-                if let id = transaction.id {
-                    fields["id"] = [.integer(Int64(id))]
-                }
                 if let date = AccountingDiscoverySupport.day(transaction.date) {
                     fields["date"] = [.date(date)]
                 }
@@ -262,15 +258,12 @@ public extension Accounting.Tools {
             return .init(
                 searchedCount: result.searchedCount,
                 matchedCount: result.matchedCount,
-                hits: result.hits.compactMap { hit in
+                hits: result.hits.map { hit in
                     let transaction = records[hit.id]
-                    guard let id = transaction.id else {
-                        return nil
-                    }
                     return Hit(
-                        id: id,
+                        id: transaction.id,
                         details: transaction.details,
-                        gross: NSDecimalNumber(decimal: transaction.amount.gross).stringValue,
+                        gross: NSDecimalNumber(decimal: transaction.amount.gross.value).stringValue,
                         currency: transaction.amount.currency,
                         score: hit.score
                     )
@@ -363,9 +356,7 @@ public extension Accounting.Tools {
                 toolName: Self.identifier.rawValue
             )
             let byID = Dictionary(
-                uniqueKeysWithValues: loaded.records.compactMap { transaction in
-                    transaction.id.map { ($0, transaction) }
-                }
+                uniqueKeysWithValues: loaded.records.map { ($0.id, $0) }
             )
             var records: [Record] = []
             var missing: [Int] = []
@@ -378,12 +369,12 @@ public extension Accounting.Tools {
                     .init(
                         id: id,
                         value: try JSONCoding.default.value(transaction),
-                        gross: NSDecimalNumber(decimal: transaction.amount.gross).stringValue,
+                        gross: NSDecimalNumber(decimal: transaction.amount.gross.value).stringValue,
                         fee: transaction.amount.fee.map {
-                            NSDecimalNumber(decimal: $0).stringValue
+                            NSDecimalNumber(decimal: $0.value).stringValue
                         },
                         net: transaction.amount.net.map {
-                            NSDecimalNumber(decimal: $0).stringValue
+                            NSDecimalNumber(decimal: $0.value).stringValue
                         }
                     )
                 )
