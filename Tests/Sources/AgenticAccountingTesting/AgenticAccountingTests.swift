@@ -452,6 +452,10 @@ Test("validate-entry-draft-enforces-access-and-symlinks") {
             try Expect.equal(ytd.selectedEntryCount, 1, "Year-to-date excludes May")
             try Expect.equal(ytd.windowFrom, "2026-01-01", "Year-to-date starts in January")
             try Expect.equal(ytd.windowTo, "2026-04-15", "Year-to-date includes anchor day")
+
+            // A whole period that has passed runs to its end, not to its first day.
+            let past = try await tool.call(.init(period: "quarter", anchor: "2026Q2", toDate: true), in: context)
+            try Expect.equal(past.windowTo, "2026-06-30", "A past quarter to date ends with the quarter")
         }
 
         Test("compile-entries-rejects-invalid-period-input") {

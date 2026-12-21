@@ -1,5 +1,5 @@
 {
-  "originHash" : "ca5d8edba7205b8067eec4f2876a9ed97d5cd460cd4afdf6a6eb931971e00db4",
+  "originHash" : "cd2d4a279d208e26c43c038540ce2b022870bb686cb198d2d9ce4e44d82aea1f",
   "pins" : [
     {
       "identity" : "accounting",
@@ -7,7 +7,7 @@
       "location" : "https://github.com/depaix-labs/Accounting.git",
       "state" : {
         "branch" : "master",
-        "revision" : "3ff68ccc03e6ed53883bfab71d20c07176541c0d"
+        "revision" : "bce68345ad8d0fe05d2d26aa00eedd8a2876c249"
       }
     },
     {
@@ -97,7 +97,7 @@
       "location" : "https://github.com/swift-dsl/CSS.git",
       "state" : {
         "branch" : "master",
-        "revision" : "1f7db6f9c41a633ed354d3f9230eab297c9afc56"
+        "revision" : "dcc28d389d780e277c57a04c929151740522d8ee"
       }
     },
     {
@@ -115,7 +115,7 @@
       "location" : "https://github.com/swift-dsl/DSL.git",
       "state" : {
         "branch" : "master",
-        "revision" : "3351052e2820fc24c50f3e3377b6c84556908370"
+        "revision" : "7bf79b2f6d56344199a245cc47e4f2086775ecec"
       }
     },
     {

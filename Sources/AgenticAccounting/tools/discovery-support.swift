@@ -170,17 +170,17 @@ enum AccountingDiscoverySupport {
             throw Failure.invalidPeriod
         }
 
-        let resolved = try PeriodSlicer.resolve(
+        let request = try PeriodRequest(
             shape: PeriodShape(
                 kind: kind,
                 rangeToDate: input.toDate
             ),
             anchor: input.anchor,
-            customFrom: input.from,
-            customTo: input.to,
+            from: input.from,
+            to: input.to,
             timeZone: timeZone
         )
-        let window = resolved.windows.window
+        let window = request.windows.window
         return .between(
             field: "date",
             lower: .date(window.from ?? .distantPast),

@@ -22,6 +22,7 @@ let package = Package(
         .package(url: "https://github.com/swift-lco/Schema.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Macros.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Primitives.git", branch: "master"),
+        .package(url: "https://github.com/swift-lco/Errors.git", branch: "master"),
     ],
     targets: [
         .target(
@@ -41,6 +42,7 @@ let package = Package(
                 .product(name: "Schema", package: "Schema"),
                 .product(name: "Macros", package: "Macros"),
                 .product(name: "Primitives", package: "Primitives"),
+                .product(name: "Errors", package: "Errors"),
             ]
         ),
     ],

@@ -1,6 +1,7 @@
 import Accounting
 import AccountingCompiler
 import Agentic
+import Errors
 import Macros
 import Schema
 
@@ -134,23 +135,19 @@ public extension Accounting.Tools {
                 return .init(valid: false, parsedEntryCount: entries.count, issues: issues)
             }
 
-            let resolved: [ResolvedEntry]
-            do {
-                resolved = try entries.resolved(
-                    using: compiled.entities,
-                    accounts: compiled.accounts,
-                    transactions: compiled.transactions,
-                    settings: compiler.settings
-                )
-            } catch {
-                return .init(valid: false, parsedEntryCount: entries.count,
-                             issues: [.init(code: "resolution", message: String(describing: error))])
-            }
-            for entry in resolved {
+            let linker = EntryLinker(
+                entities: compiled.entities,
+                accounts: compiled.accounts,
+                transactions: compiled.transactions,
+                settings: compiler.settings
+            )
+            for entry in entries {
                 do {
-                    try entry.assertBalancing()
+                    _ = try linker.link(entry)
                 } catch {
-                    issues.append(.init(code: "unbalanced", message: String(describing: error),
+                    let isUnbalanced = error.withoutContext is LinkedEntry.Error
+                    issues.append(.init(code: isUnbalanced ? "unbalanced" : "resolution",
+                                        message: error.explanation,
                                         entryID: entry.id))
                 }
             }

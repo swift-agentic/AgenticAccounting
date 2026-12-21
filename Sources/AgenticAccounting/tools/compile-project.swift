@@ -191,16 +191,16 @@ public extension Accounting.Tools {
                 let settings = try EntryCompilerSettingsLoader.load(from: project, trace: false)
                 let tz = settings.entry.defaultTimezone
                 let shape = PeriodShape(kind: kind, rangeToDate: input.toDate)
-                let requested = try PeriodSlicer.anchor(
+                let anchor = try PeriodRequest(
                     shape: shape,
                     anchor: input.anchor,
                     timeZone: tz
-                )
+                ).anchor
                 let calendar = periodCalendar(timeZone: tz)
                 let native = try NativeOutputBuilder.buildPeriodOutput(
                     result: result,
                     shape: shape,
-                    anchor: requested.anchor,
+                    anchor: anchor,
                     cut: cut,
                     omslag: .apply,
                     entity: .vof,
@@ -209,8 +209,8 @@ public extension Accounting.Tools {
                 chart = native.chart
                 bundle = native.assembled.current.bundle
                 let window = native.assembled.current.range
-                selectedEntryCount = filterEntries(result.resolved, within: window).count
-                resolvedAnchor = Self.day(requested.anchor, timeZone: tz)
+                selectedEntryCount = filterEntries(result.linked, within: window).count
+                resolvedAnchor = Self.day(anchor, timeZone: tz)
                 windowFrom = Self.day(window.from, timeZone: tz)
                 windowTo = Self.day(window.to, timeZone: tz)
             } else {
@@ -222,7 +222,7 @@ public extension Accounting.Tools {
                 )
                 chart = native.chart
                 bundle = native.bundle
-                selectedEntryCount = result.resolved.count
+                selectedEntryCount = result.linked.count
             }
 
             return .init(
@@ -231,7 +231,7 @@ public extension Accounting.Tools {
                 accountCount: result.accounts.count,
                 transactionCount: result.transactions.count,
                 entryCount: result.entries.count,
-                resolvedEntryCount: result.resolved.count,
+                resolvedEntryCount: result.linked.count,
                 selectedEntryCount: selectedEntryCount,
                 period: kind?.rawValue,
                 anchor: resolvedAnchor,

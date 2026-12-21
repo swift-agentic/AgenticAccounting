@@ -196,7 +196,7 @@ public extension Accounting.Tools {
                 if let id = entry.id {
                     fields["id"] = [.integer(Int64(id))]
                 }
-                if let date = entry.resolvedPostingDate(using: loaded.settings) {
+                if let date = try? entry.postingDate(using: loaded.settings) {
                     fields["date"] = [.date(date)]
                 }
                 AccountingDiscoverySupport.append(
