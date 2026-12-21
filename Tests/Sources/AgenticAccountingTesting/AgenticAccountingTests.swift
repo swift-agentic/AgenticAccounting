@@ -125,9 +125,9 @@ enum AgenticAccountingTestSuite {
             let fixture = try NextEntryIDsWorkspaceFixture()
             defer { fixture.cleanup() }
             try """
-            entry { id = 42 date = 2026-04-14 }
-            entry { id = 43 date = 2026-04-15 }
-            entry { id = 50 date = 2026-04-16 }
+            entry { id = 42 date = 2026-04-14 details { Fixture } }
+            entry { id = 43 date = 2026-04-15 details { Fixture } }
+            entry { id = 50 date = 2026-04-16 details { Fixture } }
             """.write(
                 to: fixture.root.appendingPathComponent("entries/2026/2/4/extra.ec"),
                 atomically: true, encoding: .utf8
@@ -370,7 +370,7 @@ Test("validate-entry-draft-enforces-access-and-symlinks") {
                 date = 2026-04-12
                 for placeholder(service) in (WOmzNodOdh) { credit = 10.00 }
             }
-            entry { id = 46 date = 2026-04-13 }
+            entry { id = 46 date = 2026-04-13 details { Fixture } }
             """.write(
                 to: fixture.root.appendingPathComponent("entries/2026/2/4/main.ec"),
                 atomically: true, encoding: .utf8

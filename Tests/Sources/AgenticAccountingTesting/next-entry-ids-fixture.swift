@@ -38,8 +38,8 @@ struct NextEntryIDsWorkspaceFixture {
             atomically: true, encoding: .utf8
         )
         try """
-        entry { id = 41 date = 2026-04-12 }
-        entry { id = 46 date = 2026-04-13 }
+        entry { id = 41 date = 2026-04-12 details { Fixture } }
+        entry { id = 46 date = 2026-04-13 details { Fixture } }
         """.write(
             to: month.appendingPathComponent("main.ec"),
             atomically: true, encoding: .utf8
@@ -70,7 +70,7 @@ struct NextEntryIDsWorkspaceFixture {
         let outside = root.deletingLastPathComponent().appendingPathComponent(
             "agentic-accounting-outside-\(UUID().uuidString).ec"
         )
-        try "entry { id = 9000 date = 2026-04-12 }".write(
+        try "entry { id = 9000 date = 2026-04-12 details { Fixture } }".write(
             to: outside, atomically: true, encoding: .utf8
         )
         // The outside fixture is deleted when this fixture is cleaned up.
