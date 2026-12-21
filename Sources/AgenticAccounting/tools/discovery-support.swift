@@ -280,6 +280,7 @@ enum AccountingDiscoverySupport {
         )
         let store = try EntryCompilerTransactionsLoader.load(
             from: project,
+            timeZone: settings.entry.defaultTimezone,
             verbose: false,
             trace: false
         )
