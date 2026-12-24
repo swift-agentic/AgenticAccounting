@@ -16,7 +16,7 @@ let package = Package(
         .package(url: "https://github.com/swift-agentic/AgenticPDF.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Workspace.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Path.git", branch: "master"),
-        .package(url: "https://github.com/depaix-labs/Accounting.git", branch: "master"),
+        .package(url: "https://github.com/entry-compiler/Accounting.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Search.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Math.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Schema.git", branch: "master"),

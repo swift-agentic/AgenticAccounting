@@ -4,7 +4,7 @@
     {
       "identity" : "accounting",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/depaix-labs/Accounting.git",
+      "location" : "https://github.com/entry-compiler/Accounting.git",
       "state" : {
         "branch" : "master",
         "revision" : "56201e4e7bf040a3c41b6d48aaf6b871facc9964"
