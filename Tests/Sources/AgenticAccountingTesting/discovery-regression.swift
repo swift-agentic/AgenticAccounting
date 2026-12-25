@@ -2,7 +2,7 @@ import Accounting
 import Agentic
 import AgenticAccounting
 import Foundation
-import Testing
+import TestFlows
 
 enum AccountingDiscoveryRegression {
     enum Failure: Error { case missingEntity }

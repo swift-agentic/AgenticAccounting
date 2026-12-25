@@ -1,7 +1,7 @@
 import AgenticAccounting
 import AgenticPDF
 import Foundation
-import Testing
+import TestFlows
 
 enum PDFInvoiceCitationRegression {
     typealias Inference = Accounting.Inferences.ExtractPDFInvoice

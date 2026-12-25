@@ -2,7 +2,7 @@ import Agentic
 import AgenticAccounting
 import AgenticIO
 import Foundation
-import Testing
+import TestFlows
 
 public enum InvoicePublishingRegression {
     public static func run() async throws {

@@ -17,7 +17,7 @@ let package = Package(
         .package(url: "https://github.com/swift-lco/Path.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/IO.git", branch: "master"),
         .package(url: "https://github.com/entry-compiler/Accounting.git", branch: "master"),
-        .package(url: "https://github.com/swift-tooling/Testing.git", branch: "master"),
+        .package(url: "https://github.com/swift-tooling/TestFlows.git", branch: "master"),
         .package(path: ".."),
     ],
     targets: [
@@ -27,7 +27,7 @@ let package = Package(
                 .product(name: "AgenticAccounting", package: "AgenticAccounting"),
                 .product(name: "AgenticPDF", package: "AgenticPDF"),
                 .product(name: "Accounting", package: "Accounting"),
-                .product(name: "Testing", package: "Testing"),
+                .product(name: "TestFlows", package: "TestFlows"),
                 .product(name: "Agentic", package: "Agentic"),
                 .product(name: "Workspace", package: "Workspace"),
                 .product(name: "Path", package: "Path"),

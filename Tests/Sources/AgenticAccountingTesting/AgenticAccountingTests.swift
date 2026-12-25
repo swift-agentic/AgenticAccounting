@@ -3,7 +3,7 @@ import Agentic
 import AgenticAccounting
 import AgenticPDF
 import Foundation
-import Testing
+import TestFlows
 
 private enum AgenticAccountingTestingFailure: Error {
     case failed
@@ -27,18 +27,7 @@ struct AgenticAccountingTestingMain {
             guard draft.valid else { throw AgenticAccountingTestingFailure.failed }
             return
         }
-        let reporter = PlainTextTestReporter()
-        let result = await TestRunner.run(
-            AgenticAccountingTestSuite.suite,
-            sink: reporter
-        )
-        let rendered = await reporter.rendered()
-        if !rendered.isEmpty {
-            print(rendered)
-        }
-        if result.isFailure {
-            throw AgenticAccountingTestingFailure.failed
-        }
+        await TestFlowCLI.run(AgenticAccountingTestSuite.suite)
     }
 }
 

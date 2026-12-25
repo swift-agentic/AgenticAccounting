@@ -1,7 +1,7 @@
 import Agentic
 import AgenticAccounting
 import Foundation
-import Testing
+import TestFlows
 
 public enum InvoiceBookingRegression {
     public static func run() async throws {

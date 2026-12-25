@@ -1,6 +1,6 @@
 import AgenticAccounting
 import Foundation
-import Testing
+import TestFlows
 
 enum PDFInvoiceConventionRegression {
     typealias Inference = Accounting.Inferences.InferInvoiceConventions

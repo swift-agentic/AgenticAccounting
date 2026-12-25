@@ -1,6 +1,6 @@
 import AgenticAccounting
 import Foundation
-import Testing
+import TestFlows
 
 enum PDFInvoiceArithmeticRegression {
     typealias Assessment = PDFInvoiceArithmeticAssessment

@@ -5,7 +5,7 @@ import CoreGraphics
 import CoreText
 import Foundation
 import Path
-import Testing
+import TestFlows
 import Workspace
 
 private enum InvoiceEngineTestFailure: Error {

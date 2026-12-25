@@ -1,5 +1,5 @@
 {
-  "originHash" : "14350a7c6aaba97c006258c1202937e7e0aaab7e62612db8bc7b0191165b9628",
+  "originHash" : "ffd5f7f5eb628c94423d6b103a11088f8d84a8eed1709faf7771e0c35e0bbf29",
   "pins" : [
     {
       "identity" : "accounting",
@@ -7,7 +7,7 @@
       "location" : "https://github.com/entry-compiler/Accounting.git",
       "state" : {
         "branch" : "master",
-        "revision" : "56201e4e7bf040a3c41b6d48aaf6b871facc9964"
+        "revision" : "f880f4713240d65a67199a80d2c0ef699ad526be"
       }
     },
     {
@@ -16,7 +16,7 @@
       "location" : "https://github.com/swift-agentic/Agentic.git",
       "state" : {
         "branch" : "master",
-        "revision" : "5708a2e2abe6be04f3496a28b9227435fefa571e"
+        "revision" : "3048394cc8b1b0e261a4f4c7a585e76a27d637e3"
       }
     },
     {
@@ -52,7 +52,7 @@
       "location" : "https://github.com/swift-lco/Arguments.git",
       "state" : {
         "branch" : "master",
-        "revision" : "8360c3da337c72e27eaf561d14cfacba5732f31b"
+        "revision" : "ea7457b7371a010e806e18d19b8994d269bc3c2b"
       }
     },
     {
@@ -151,7 +151,7 @@
       "location" : "https://github.com/lco-langs/Frame.git",
       "state" : {
         "branch" : "master",
-        "revision" : "8c2a7219f843dc3c1c10e642b9b97b909e6dafa0"
+        "revision" : "7a2bdf2bf589bfff72e6f8fe0a6df10b4c411795"
       }
     },
     {
@@ -169,7 +169,7 @@
       "location" : "https://github.com/swift-langs/Grammar.git",
       "state" : {
         "branch" : "master",
-        "revision" : "5c973b395bb02c95ae04d8ca0f2205898c7516b5"
+        "revision" : "9eeb4e8f0b7dc1b0ad7370f952736a457e25eab2"
       }
     },
     {
@@ -223,7 +223,7 @@
       "location" : "https://github.com/swift-lco/IO.git",
       "state" : {
         "branch" : "master",
-        "revision" : "54961c7011a97145a881593a657600772fe35307"
+        "revision" : "9e4d4878f8bb549c64338d3862741f64cb8c602f"
       }
     },
     {
@@ -232,7 +232,7 @@
       "location" : "https://github.com/swift-langs/Lexing.git",
       "state" : {
         "branch" : "master",
-        "revision" : "510259696d892d20fa2d67528c4e6e965c05992c"
+        "revision" : "fdf8a8d459ba4f88d01fb13f67d58111d71808e2"
       }
     },
     {
@@ -241,7 +241,7 @@
       "location" : "https://github.com/loa-lang/loa.git",
       "state" : {
         "branch" : "master",
-        "revision" : "6ee2af437710b332b39bcd3eb0ac7781bcf4360c"
+        "revision" : "a1f81d61ccf3ad65809f23c7dbb696312c76422c"
       }
     },
     {
@@ -295,7 +295,7 @@
       "location" : "https://github.com/swift-langs/Parsers.git",
       "state" : {
         "branch" : "master",
-        "revision" : "41b17802bd5eab20e035ee67c1091d575dd8b20f"
+        "revision" : "6f57bec8506f99927997426c92aa62f41144538c"
       }
     },
     {
@@ -304,7 +304,7 @@
       "location" : "https://github.com/swift-langs/Parsing.git",
       "state" : {
         "branch" : "master",
-        "revision" : "c957d985effb62a9fe795cbac617ae790a5eaeba"
+        "revision" : "fc7d4b80dd46d0e0a3ab73d3f070af368a6d7974"
       }
     },
     {
@@ -394,7 +394,7 @@
       "location" : "https://github.com/swift-lco/References.git",
       "state" : {
         "branch" : "master",
-        "revision" : "3c88be49184dc809e92e8d81878e8aba32075180"
+        "revision" : "e9ceec4447ce6371d63b33b4dc47165268aa9706"
       }
     },
     {
@@ -502,7 +502,7 @@
       "location" : "https://github.com/swift-lco/Terminal.git",
       "state" : {
         "branch" : "master",
-        "revision" : "e1ce6945a2b1e9fd997bcc044696d8cb80e1fdd4"
+        "revision" : "b34c2e97bc617160f9558c2554a0885f6021f347"
       }
     },
     {
@@ -511,7 +511,7 @@
       "location" : "https://github.com/swift-tooling/TestFlows.git",
       "state" : {
         "branch" : "master",
-        "revision" : "7e6d08393f00016318032ed8cd713fc04ca4fb25"
+        "revision" : "94a2f8292c82f883764b896bbb0667ac6b8091df"
       }
     },
     {
@@ -520,7 +520,7 @@
       "location" : "https://github.com/swift-tooling/Testing.git",
       "state" : {
         "branch" : "master",
-        "revision" : "90e55bb1c86e782e33601d51771f271194e959d6"
+        "revision" : "b5ac60feecb7d1d19210f69393915fa58202a809"
       }
     },
     {
